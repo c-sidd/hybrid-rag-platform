@@ -1,6 +1,7 @@
 import hashlib
 import io
 import json
+import math
 import os
 import re
 import time
@@ -62,6 +63,28 @@ def cache_client():
         return client
     except redis.RedisError:
         return None
+
+
+def similar_cached(client, document_id, mode, vector):
+    """Search a bounded set of recent answers for this document and retrieval mode."""
+    if client is None:
+        return None
+    prefix = f"semantic:{document_id}:{mode}:"
+    try:
+        for index, key in enumerate(client.scan_iter(match=prefix + "*", count=50)):
+            if index >= 100:
+                break
+            entry = json.loads(client.get(key) or b"null")
+            if not entry:
+                continue
+            other = entry["embedding"]
+            dot = sum(a * b for a, b in zip(vector, other))
+            magnitude = math.sqrt(sum(a * a for a in vector) * sum(b * b for b in other))
+            if magnitude and dot / magnitude >= 0.95:
+                return entry["result"]
+    except (redis.RedisError, ValueError, KeyError, TypeError):
+        return None
+    return None
 
 
 def rate_limit(request):
@@ -187,6 +210,11 @@ async def query(body: Query, request: Request):
             result["latency_ms"] = round((time.perf_counter() - started) * 1000)
             return result
     vector = await embed(body.question, "RETRIEVAL_QUERY")
+    semantic = similar_cached(client, body.document_id, body.mode, vector)
+    if semantic:
+        semantic["cached"] = True
+        semantic["latency_ms"] = round((time.perf_counter() - started) * 1000)
+        return semantic
     chunks = retrieve(body.document_id, vector, body.mode, body.question)
     if chunks:
         answer, citations = await generate(body.question, chunks)
@@ -195,6 +223,8 @@ async def query(body: Query, request: Request):
     result = {"answer": answer, "citations": citations, "cached": False, "sources": len(chunks), "mode": body.mode, "latency_ms": round((time.perf_counter() - started) * 1000)}
     if client:
         client.setex(cache_key, 3600, json.dumps(result))
+        semantic_key = f"semantic:{body.document_id}:{body.mode}:{hashlib.sha256(body.question.strip().lower().encode()).hexdigest()}"
+        client.setex(semantic_key, 3600, json.dumps({"embedding": vector, "result": result}))
     return result
 
 

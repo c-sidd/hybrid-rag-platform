@@ -8,7 +8,7 @@ A PDF question answering application with PostgreSQL vector and full-text retrie
 - Store each chunk with its page number, pgvector embedding, and generated PostgreSQL `tsvector`. HNSW and GIN indexes support the two retrieval paths.
 - Search within one selected document using vector search or hybrid RRF. The hybrid query fuses the top 20 results from each method by rank and keeps results unique to either search.
 - Generate answers from the top five passages with source-number citations. Click a citation to inspect the extracted passage and page number.
-- Limit requests by client IP when Redis is available. Repeated *identical* questions within an hour return a cached answer.
+- Limit requests by client IP when Redis is available. Repeated identical questions return an exact cached answer; semantically similar questions can reuse one of up to 100 recent answers per document and mode when cosine similarity reaches 0.95.
 - Compare modes with the evaluation runner once you have labeled PDF questions.
 
 ## Architecture
@@ -17,7 +17,7 @@ A PDF question answering application with PostgreSQL vector and full-text retrie
 PDF → page text → overlapping chunks → Gemini embeddings → PostgreSQL
                                             ├─ pgvector HNSW
                                             └─ tsvector GIN
-Question → rate limit → exact cache → query embedding → vector + text search
+Question → rate limit → exact cache → query embedding → semantic cache → vector + text search
          → RRF top 5 → Gemini answer → cited answer + source excerpts
 ```
 
@@ -74,7 +74,7 @@ The current runner measures **citation page hit rate** and client-side p95 laten
 ## Current limits
 
 - Page citations point to extracted chunks; they do not independently prove every claim in generated text. Verify important answers against the source passage.
-- Exact query caching is implemented; semantic similarity caching is not yet implemented.
+- Semantic caching uses a bounded Redis scan and is intended for a small demo. A larger corpus needs an indexed vector cache. Similar questions may have different intent despite high embedding similarity, so verify cached answers against their citations.
 - The SSE endpoint returns one completed event; token-by-token streaming is not yet implemented.
 - There is no login or tenant isolation. Deploy as a private or controlled demo until authentication and document ownership are added.
 - A PDF with many chunks can take time to embed because uploads process chunks sequentially. The UI shows an indexing state but no numeric progress.
