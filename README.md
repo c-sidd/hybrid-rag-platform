@@ -1,6 +1,6 @@
 # Sourcebound — Hybrid RAG Document Intelligence
 
-[GitHub](https://github.com/c-sidd/hybrid-rag-platform.git) · Live demo: deployment in progress
+[Live demo](https://sourcebound-demo.vercel.app) · [GitHub](https://github.com/c-sidd/hybrid-rag-platform) · [API health](https://sourcebound-api.vercel.app/api/health)
 
 A document research workspace built with React, FastAPI, PostgreSQL (`pgvector` and `tsvector`), Redis, and direct Gemini API calls. It retrieves both semantic and exact matches, fuses ranked results with Reciprocal Rank Fusion (RRF), streams cited answers, and measures retrieval on a labeled PDF corpus.
 
@@ -67,7 +67,11 @@ Add `--judge` to generate answers and have Gemini judge whether every factual cl
 
 ## Deployment
 
-The repository supports separate Vercel projects with `backend` and `frontend` as their root directories. The FastAPI entry point is `backend/index.py`. The frontend needs `VITE_API_URL` set to the backend URL at build time. The backend needs `DATABASE_URL`, `DB_SCHEMA=rag`, `GEMINI_API_KEY`, `REDIS_URL=` (empty to use PostgreSQL fallback), `CORS_ORIGINS` set to the frontend origin, and `MAX_UPLOAD_BYTES=4000000`. Vercel Functions cap request bodies at 4.5 MB, so the hosted upload limit is 4 MB. The private Supabase schema is in `backend/schema_supabase.sql`.
+The live demo runs as two public Vercel projects: [`sourcebound-demo`](https://sourcebound-demo.vercel.app) for the React frontend and [`sourcebound-api`](https://sourcebound-api.vercel.app/api/health) for FastAPI. Data is stored in a Supabase PostgreSQL project in Mumbai, with two public sample PDFs and 49 indexed chunks. The API accepts 24-hour guest sessions and limits queries per IP. Public access is intended for the sample-document demo; do not upload private documents to a guest workspace.
+
+For another deployment, create separate Vercel projects with `backend` and `frontend` as their root directories. The FastAPI entry point is `backend/index.py`. Set frontend `VITE_API_URL` to the backend origin at build time. Set backend `DATABASE_URL`, `DB_SCHEMA=rag`, `GEMINI_API_KEY`, `CORS_ORIGINS` to the frontend origin, and `MAX_UPLOAD_BYTES=4000000`. Leave `REDIS_URL` unset to use the PostgreSQL session, limit, and cache fallback. Keep database and Gemini credentials in sensitive server-side environment variables. Vercel Functions cap request bodies at 4.5 MB, so the hosted upload limit is 4 MB. The private Supabase schema is in `backend/schema_supabase.sql`.
+
+The hosted flow was checked in the browser: opening the demo listed both samples, a NIST question streamed a cited answer, and clicking a page badge opened the supporting passage. The API health, guest session, document listing, SSE events, and frontend CORS response were also checked on the public deployment.
 
 ## API
 

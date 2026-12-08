@@ -1,5 +1,6 @@
 .env
 .env.cloud
+evals/judge_progress.json
 __pycache__/
 *.pyc
 .pytest_cache/

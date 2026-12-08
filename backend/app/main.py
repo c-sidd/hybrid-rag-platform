@@ -177,7 +177,9 @@ async def generate(question, chunks):
     prompt = answer_prompt(question, chunks)
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
     async with httpx.AsyncClient(timeout=90) as client:
-        response = await client.post(url, params={"key": API_KEY}, json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0}})
+        response = await client.post(url, headers={"x-goog-api-key": API_KEY}, json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0}})
+    if response.status_code == 429:
+        raise HTTPException(429, "Answer service quota reached; retry later")
     if response.is_error:
         raise HTTPException(502, "Answer service failed: " + response.text[:300])
     try:
