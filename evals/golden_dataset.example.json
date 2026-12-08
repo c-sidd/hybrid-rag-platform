@@ -1,0 +1,8 @@
+[
+  {
+    "document_id": "REPLACE_WITH_UPLOADED_DOCUMENT_UUID",
+    "question": "What is the document's main recommendation?",
+    "expected_pages": [1],
+    "expected_answer": "Replace with a verified answer from the source PDF."
+  }
+]
