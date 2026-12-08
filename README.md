@@ -12,6 +12,16 @@ A document research workspace built with React, FastAPI, PostgreSQL (`pgvector` 
 
 The demo is anonymous. It does not identify a user or provide durable accounts. Important claims still need human source review.
 
+## Quick start
+
+Copy `.env.example` to `.env`, add your `GEMINI_API_KEY`, then start the full local stack with one command:
+
+```powershell
+docker compose up --build -d
+```
+
+Open [http://localhost:5173](http://localhost:5173). API docs are at [http://localhost:8000/docs](http://localhost:8000/docs). Keep `.env` and `.env.cloud` out of Git.
+
 ## Architecture
 
 ```text
@@ -35,13 +45,9 @@ The dataset contains **55 unique, synthetic questions** generated from two publi
 | Vector only | 96.4% | 50.4 ms | 98.2% (54/55) |
 | Hybrid RRF | 98.2% | 55.8 ms | 100% (55/55) |
 
-Recall and latency come from `evals/retrieval_report.json` on the local PostgreSQL instance. They exclude embedding, generation, network, and cache time. Source support comes from a separate full run in `evals/faithfulness_report.json`: Gemini generated an answer for each question in each mode, then judged whether every factual claim was supported by retrieved passages. The judge is automated and can make mistakes; the 55 synthetic labels and answers have not been independently reviewed by humans. The two runs' retrieval p95 values differ slightly because they were measured at different times.
+Recall and latency come from `evals/retrieval_report.json` on the local PostgreSQL instance. They exclude embedding, generation, network, and cache time. Source support comes from a separate full run in `evals/faithfulness_report.json`: Gemini generated an answer for each question in each mode, then judged whether every factual claim was supported by retrieved passages. That full run used the earlier inline grounding prompt. The current version sends the same rules through Gemini's `systemInstruction`; a new full judge run completed 103 of 110 checks before Gemini returned HTTP 429, so the table's source-support figures are a baseline, not a current-version remeasurement. The current version did abstain with zero citations on an out-of-document question in a local smoke check. The judge is automated and can make mistakes; the 55 synthetic labels and answers have not been independently reviewed by humans. The two completed runs' retrieval p95 values differ slightly because they were measured at different times.
 
 ## Run locally
-
-1. Copy `.env.example` to `.env` and set `GEMINI_API_KEY` there. Never commit either `.env` or `.env.cloud`.
-2. Run `docker compose up --build -d`.
-3. Open [http://localhost:5173](http://localhost:5173). API docs are at [http://localhost:8000/docs](http://localhost:8000/docs).
 
 The project keeps a 5 MB public upload cap locally. To index a trusted larger sample from the `documents` folder without raising that cap:
 
@@ -67,7 +73,7 @@ Add `--judge` to generate answers and have Gemini judge whether every factual cl
 
 ## Deployment
 
-The live demo runs as two public Vercel projects: [`sourcebound-demo`](https://sourcebound-demo.vercel.app) for the React frontend and [`sourcebound-api`](https://sourcebound-api.vercel.app/api/health) for FastAPI. Data is stored in a Supabase PostgreSQL project in Mumbai, with two public sample PDFs and 49 indexed chunks. The API accepts 24-hour guest sessions and limits queries per IP. Public access is intended for the sample-document demo; do not upload private documents to a guest workspace.
+The live demo runs as two public Vercel projects: [`sourcebound-demo`](https://sourcebound-demo.vercel.app) for the React frontend and [`sourcebound-api`](https://sourcebound-api.vercel.app/api/health) for FastAPI. Data is stored in a Supabase PostgreSQL project in Mumbai, with two public sample PDFs and 49 indexed chunks. The API accepts 24-hour guest sessions and limits queries and PDF uploads per client IP (10 queries and 2 uploads per hour in the hosted configuration). Public access is intended for the sample-document demo; do not upload private documents to a guest workspace.
 
 For another deployment, create separate Vercel projects with `backend` and `frontend` as their root directories. The FastAPI entry point is `backend/index.py`. Set frontend `VITE_API_URL` to the backend origin at build time. Set backend `DATABASE_URL`, `DB_SCHEMA=rag`, `GEMINI_API_KEY`, `CORS_ORIGINS` to the frontend origin, and `MAX_UPLOAD_BYTES=4000000`. Leave `REDIS_URL` unset to use the PostgreSQL session, limit, and cache fallback. Keep database and Gemini credentials in sensitive server-side environment variables. Vercel Functions cap request bodies at 4.5 MB, so the hosted upload limit is 4 MB. The private Supabase schema is in `backend/schema_supabase.sql`.
 
@@ -91,5 +97,5 @@ Send the demo token in `Authorization: Bearer <token>` for all document and quer
 
 - The page badge opens extracted text, not the original PDF rendering. Citation presence does not guarantee every claim is supported.
 - Guest sessions are anonymous and expire. Uploaded documents persist in the database after session expiry until cleaned up; account management and deletion are future work.
-- Semantic caching uses a 0.95 cosine threshold; similar questions can still have different intent. Check the cited passages before relying on a cached answer.
+- Semantic caching uses a 0.93 cosine threshold. In a local smoke check, two equivalent CSF questions scored 0.934 cosine similarity and the second request hit the first answer's cache entry; an unrelated question scored 0.620. This is a small check, not a tuned paraphrase benchmark. Similar questions can still have different intent, so check the cited passages before relying on a cached answer.
 - PDF extraction is text based and sequential embedding can be slow on long files. Upload progress is an activity state, not a numeric percentage.
