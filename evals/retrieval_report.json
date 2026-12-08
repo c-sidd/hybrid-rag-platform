@@ -1,0 +1,16 @@
+{
+  "questions": 55,
+  "judge_method": null,
+  "modes": {
+    "vector": {
+      "recall_at_5": 0.9636363636363636,
+      "retrieval_p95_ms": 50.4,
+      "faithfulness": null
+    },
+    "hybrid": {
+      "recall_at_5": 0.9818181818181818,
+      "retrieval_p95_ms": 55.8,
+      "faithfulness": null
+    }
+  }
+}

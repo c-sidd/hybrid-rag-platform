@@ -17,6 +17,9 @@ services:
   backend:
     build: ./backend
     env_file: .env
+    volumes:
+      - ./documents:/app/documents:ro
+      - ./evals:/app/evals
     environment:
       DATABASE_URL: postgresql://rag:rag@db:5432/rag
       REDIS_URL: redis://redis:6379/0

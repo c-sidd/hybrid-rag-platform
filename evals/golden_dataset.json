@@ -1,0 +1,552 @@
+[
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What is the publication date of NIST CSWP 29 regarding the NIST Cybersecurity Framework 2.0?",
+    "expected_answer": "February 26, 2024",
+    "expected_pages": [
+      7
+    ],
+    "evidence_quote": "February 26, 2024"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Which section of the document defines the concepts of CSF Profiles and Tiers?",
+    "expected_answer": "Section 3",
+    "expected_pages": [
+      7
+    ],
+    "evidence_quote": "Section 3 defines the concepts of CSF Profiles and Tiers."
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What does the GOVERN Function provide outcomes to inform?",
+    "expected_answer": "What an organization may do to achieve and prioritize the outcomes of the other five Functions",
+    "expected_pages": [
+      8
+    ],
+    "evidence_quote": "inform what an organization may do to achieve and prioritize the outcomes of the other five Functions"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What are the six CSF Core Functions that organize cybersecurity outcomes at their highest level?",
+    "expected_answer": "GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, and RECOVER",
+    "expected_pages": [
+      8
+    ],
+    "evidence_quote": "GOVERN, IDENTIFY, PROTECT, DETECT, RESPOND, and RECOVER — organize"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Which CSF Function enables the timely discovery and analysis of anomalies and indicators of compromise?",
+    "expected_answer": "DETECT",
+    "expected_pages": [
+      9
+    ],
+    "evidence_quote": "DETECT enables the timely discovery and analysis of anomalies"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Which CSF Function is positioned in the center of the wheel because it informs the implementation of the other five Functions?",
+    "expected_answer": "GOVERN",
+    "expected_pages": [
+      9
+    ],
+    "evidence_quote": "GOVERN is in the center of the wheel because it informs"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Which specific CSF 2.0 Functions help discover and manage incidents?",
+    "expected_answer": "GOVERN, DETECT, RESPOND, and RECOVER",
+    "expected_pages": [
+      10
+    ],
+    "evidence_quote": "GOVERN, DETECT, RESPOND, and RECOVER outcomes help"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What components further divide each Category into more specific outcomes of technical and management activities?",
+    "expected_answer": "Subcategories",
+    "expected_pages": [
+      10
+    ],
+    "evidence_quote": "Subcategories further divide each Category into more specific"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What does a Current Profile specify regarding an organization's outcomes?",
+    "expected_answer": "It specifies the Core outcomes that an organization is currently achieving or attempting to achieve.",
+    "expected_pages": [
+      11
+    ],
+    "evidence_quote": "A Current Profile specifies the Core outcomes that an organization is currently achieving"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What does a Community Profile typically serve as for a particular sector or technology?",
+    "expected_answer": "It is a baseline of CSF outcomes created and published to address shared interests and goals.",
+    "expected_pages": [
+      11
+    ],
+    "evidence_quote": "A Community Profile is a baseline of CSF outcomes that is created"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "How many Organizational Profiles is an organization allowed to have?",
+    "expected_answer": "An organization can have as many Organizational Profiles as desired.",
+    "expected_pages": [
+      12
+    ],
+    "evidence_quote": "An organization can have as many"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What do the Tiers characterize regarding an organization?",
+    "expected_answer": "The Tiers characterize the rigor of an organization’s cybersecurity risk governance and management practices.",
+    "expected_pages": [
+      12
+    ],
+    "evidence_quote": "characterize the rigor of an organization’s cybersecurity risk governance"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What can an organization use Tiers for internally, according to the text?",
+    "expected_answer": "As a benchmark for an organization-wide approach to managing cybersecurity risks.",
+    "expected_pages": [
+      13
+    ],
+    "evidence_quote": "as a benchmark for an organization-wide1 approach to managing cybersecurity risks"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What is provided on the NIST CSF website regarding Profiles and Tiers?",
+    "expected_answer": "Additional information on using Profiles and Tiers, including pointers to templates and a repository of Community Profiles.",
+    "expected_pages": [
+      13
+    ],
+    "evidence_quote": "additional information on using Profiles and Tiers"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What kind of mappings indicate relationships between the Core and various standards, guidelines, and regulations?",
+    "expected_answer": "Informative References",
+    "expected_pages": [
+      14
+    ],
+    "evidence_quote": "Informative References are mappings that indicate relationships between the Core"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Which email address should be used to share suggestions for new Informative References for CSF 2.0?",
+    "expected_answer": "olir@nist.gov",
+    "expected_pages": [
+      14
+    ],
+    "evidence_quote": "shared with NIST at olir@nist.gov."
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What four ways can an organization choose to handle negative risks?",
+    "expected_answer": "An organization can handle negative risks by mitigating, transferring, avoiding, or accepting them.",
+    "expected_pages": [
+      15
+    ],
+    "evidence_quote": "including mitigating, transferring, avoiding, or accepting negative risks"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What type of information flow does the CSF foster between executives and managers?",
+    "expected_answer": "The CSF fosters bidirectional information flow between executives and managers.",
+    "expected_pages": [
+      15
+    ],
+    "evidence_quote": "The CSF fosters bidirectional information flow"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Who collaborates with practitioners to communicate business needs and create risk-informed Organizational Profiles?",
+    "expected_answer": "Managers",
+    "expected_pages": [
+      16
+    ],
+    "evidence_quote": "Managers then collaborate with practitioners to communicate business needs"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What function supports organizational risk communication with executives?",
+    "expected_answer": "The GOVERN Function",
+    "expected_pages": [
+      16
+    ],
+    "evidence_quote": "The GOVERN Function supports organizational risk communication with executives."
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What can organizations employ an ERM approach to do with a portfolio of risk considerations, including cybersecurity?",
+    "expected_answer": "Organizations can employ an ERM approach to balance a portfolio of risk considerations and make informed decisions.",
+    "expected_pages": [
+      17
+    ],
+    "evidence_quote": "Organizations can employ an ERM approach to balance a portfolio of risk considerations"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What does the CSF help organizations translate their terminology for cybersecurity into so that executives will understand it?",
+    "expected_answer": "The CSF helps organizations translate cybersecurity terminology into general risk management language.",
+    "expected_pages": [
+      17
+    ],
+    "evidence_quote": "translate their terminology for cybersecurity and cybersecurity risk management into general risk management language"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What kind of effects can dignity-type impacts include according to NIST?",
+    "expected_answer": "Embarrassment or stigma.",
+    "expected_pages": [
+      18
+    ],
+    "evidence_quote": "ranging from dignity-type effects (e.g., embarrassment or"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What systematic process is used for managing exposure to cybersecurity risk throughout supply chains?",
+    "expected_answer": "Cybersecurity SCRM (C-SCRM).",
+    "expected_pages": [
+      18
+    ],
+    "evidence_quote": "Cybersecurity SCRM (C-SCRM) is a systematic process for"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Which specific NIST publication provides in-depth information on C-SCRM?",
+    "expected_answer": "SP 800-161r1 (Revision 1), Cybersecurity Supply Chain Risk Management Practices for Systems and Organizations",
+    "expected_pages": [
+      19
+    ],
+    "evidence_quote": "SP 800-161r1 (Revision 1), Cybersecurity Supply Chain Risk Management"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What framework was developed by NIST to help address cybersecurity and privacy risks related to artificial intelligence?",
+    "expected_answer": "The NIST Artificial Intelligence Risk Management Framework (AI RMF)",
+    "expected_pages": [
+      19
+    ],
+    "evidence_quote": "The NIST Artificial Intelligence Risk Management Framework (AI RMF) was developed"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What is the intended order of the Functions, Categories, and Subcategories in the CSF Core?",
+    "expected_answer": "It is intended to resonate most with those charged with operationalizing risk management within an organization.",
+    "expected_pages": [
+      20
+    ],
+    "evidence_quote": "intended to resonate most with those charged with operationalizing risk management"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What do gaps in the numbering of the Subcategories indicate?",
+    "expected_answer": "They indicate CSF 1.1 Subcategories that were relocated in CSF 2.0.",
+    "expected_pages": [
+      20
+    ],
+    "evidence_quote": "gaps in numbering indicate CSF 1.1 Subcategories that were relocated"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What is understood and informs cybersecurity risk management according to GV.OC-01?",
+    "expected_answer": "The organizational mission",
+    "expected_pages": [
+      21
+    ],
+    "evidence_quote": "The organizational mission is understood and informs cybersecurity risk"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Which specific risk management statements must be established, communicated, and maintained under GV.RM-02?",
+    "expected_answer": "Risk appetite and risk tolerance statements",
+    "expected_pages": [
+      21
+    ],
+    "evidence_quote": "Risk appetite and risk tolerance statements are established, communicated, and"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "Which organizational group is specifically responsible and accountable for cybersecurity risk according to GV.RR-01?",
+    "expected_answer": "Organizational leadership",
+    "expected_pages": [
+      22
+    ],
+    "evidence_quote": "Organizational leadership is responsible and accountable for cybersecurity"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "How are suppliers prioritized under the GV.SC-04 category?",
+    "expected_answer": "By criticality",
+    "expected_pages": [
+      22
+    ],
+    "evidence_quote": "Suppliers are known and prioritized by criticality"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "How should physical access to assets be managed, monitored, and enforced?",
+    "expected_answer": "It is managed, monitored, and enforced commensurate with risk.",
+    "expected_pages": [
+      25
+    ],
+    "evidence_quote": "Physical access to assets is managed, monitored, and enforced"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What actions are taken regarding backups of data according to the text?",
+    "expected_answer": "Backups of data are created, protected, maintained, and tested.",
+    "expected_pages": [
+      25
+    ],
+    "evidence_quote": "Backups of data are created, protected, maintained, and tested"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What is monitored under subcategory DE.CM-02 to find potentially adverse events?",
+    "expected_answer": "The physical environment",
+    "expected_pages": [
+      26
+    ],
+    "evidence_quote": "The physical environment is monitored to find potentially adverse events"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "When are incidents declared according to DE.AE-08?",
+    "expected_answer": "When adverse events meet the defined incident criteria",
+    "expected_pages": [
+      26
+    ],
+    "evidence_quote": "Incidents are declared when adverse events meet the defined incident criteria"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What type of inventories must be maintained according to ID.AM-04?",
+    "expected_answer": "Inventories of services provided by suppliers",
+    "expected_pages": [
+      23
+    ],
+    "evidence_quote": "Inventories of services provided by suppliers are maintained"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "According to ID.RA-01, what actions are taken regarding vulnerabilities in assets?",
+    "expected_answer": "They are identified, validated, and recorded",
+    "expected_pages": [
+      23
+    ],
+    "evidence_quote": "Vulnerabilities in assets are identified, validated, and recorded"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "How are identities and credentials for authorized users, services, and hardware managed?",
+    "expected_answer": "They are managed by the organization.",
+    "expected_pages": [
+      24
+    ],
+    "evidence_quote": "Identities and credentials for authorized users, services, and hardware are      managed by the organization"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What is assessed prior to acquisition and use regarding hardware and software?",
+    "expected_answer": "The authenticity and integrity.",
+    "expected_pages": [
+      24
+    ],
+    "evidence_quote": "The authenticity and integrity of hardware and software are assessed prior to"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What specific action is taken under RS.MA-01 once an incident is declared?",
+    "expected_answer": "The incident response plan is executed in coordination with relevant third parties.",
+    "expected_pages": [
+      27
+    ],
+    "evidence_quote": "The incident response plan is executed in coordination with relevant third"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What activities are performed under the Incident Mitigation category (RS.MI)?",
+    "expected_answer": "Incidents are contained and eradicated.",
+    "expected_pages": [
+      27
+    ],
+    "evidence_quote": "Activities are performed to prevent expansion of an event and"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "What is verified before using backups and other restoration assets for restoration?",
+    "expected_answer": "The integrity of backups and other restoration assets",
+    "expected_pages": [
+      28
+    ],
+    "evidence_quote": "The integrity of backups and other restoration assets is verified"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "How are public updates on incident recovery shared?",
+    "expected_answer": "Using approved methods and messaging",
+    "expected_pages": [
+      28
+    ],
+    "evidence_quote": "Public updates on incident recovery are shared using approved methods and"
+  },
+  {
+    "document_id": "782951d1-7dc8-42e8-971b-b085dfcb5d40",
+    "document_name": "NIST.CSWP.29.pdf",
+    "question": "In Tier 2: Risk Informed, how is cybersecurity information shared within the organization?",
+    "expected_answer": "It is shared on an informal basis.",
+    "expected_pages": [
+      29
+    ],
+    "evidence_quote": "Cybersecurity information is shared within the organization on an informal basis."
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "What methods can AWS Managed Services use to send an initial response regarding a reported Incident?",
+    "expected_answer": "AWS Managed Services can send an initial response via the AMS console, e-mail, service center, or telephone.",
+    "expected_pages": [
+      1
+    ],
+    "evidence_quote": "send an initial response to you concerning the Incident via the AMS console, e-mail, service center, or telephone"
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "To what specific components does the Patch Management Service Commitment attempt to apply or install new updates?",
+    "expected_answer": "It attempts to apply or install new updates to EC2 instances and provision AWS Managed Services AMIs with new updates.",
+    "expected_pages": [
+      1
+    ],
+    "evidence_quote": "apply or install new updates to EC2 instances and provision AWS Managed Services AMIs with new updates"
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "How are the API Availability Percentage and Console Availability Percentage calculated?",
+    "expected_answer": "By subtracting the average Unavailability rate from each five minute period in the monthly billing cycle from 100%.",
+    "expected_pages": [
+      3
+    ],
+    "evidence_quote": "calculated by subtracting from 100%, the average Unavailability rate"
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "What happens if five or more Priority 1 Incidents caused by application issues occur on an individual Stack within a rolling 30 day period?",
+    "expected_answer": "Subsequent Incidents for the same Stack are excluded for the purposes of calculating Service Credits.",
+    "expected_pages": [
+      3
+    ],
+    "evidence_quote": "any subsequent Incidents for the same Stack will be excluded"
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "What is the recurring time window for the AWS Managed Services Maintenance Window?",
+    "expected_answer": "It occurs on the second Thursday of every month from 3pm to 4pm Pacific Time.",
+    "expected_pages": [
+      4
+    ],
+    "evidence_quote": "on the second Thursday of every month from 3pm to 4pm Pacific Time"
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "What HTTP response condition indicates that the AWS Managed Services console is Unavailable?",
+    "expected_answer": "An HTTP request submitted by you results in a 5xx HTTP response.",
+    "expected_pages": [
+      4
+    ],
+    "evidence_quote": "results in a 5xx HTTP response (where “x” represents any single digit number)."
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "What must a customer approve before an update can be applied to their EC2 instances?",
+    "expected_answer": "An RFC",
+    "expected_pages": [
+      5
+    ],
+    "evidence_quote": "You must approve the RFC before the update can be applied to"
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "What term refers to a customer request for information or advice?",
+    "expected_answer": "A Service Request",
+    "expected_pages": [
+      5
+    ],
+    "evidence_quote": "A “Service Request” is a request from a customer for information or advice."
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "What is the maximum limit for Service Credits relative to total charges paid for AWS Managed Services in a billing cycle?",
+    "expected_answer": "Service Credits may not individually or cumulatively exceed 30% of the total charges paid for the billing cycle.",
+    "expected_pages": [
+      6
+    ],
+    "evidence_quote": "exceed 30% of the total charges paid by"
+  },
+  {
+    "document_id": "394abcd9-886c-4956-a929-e69d6b6fcbbf",
+    "document_name": "AWS+Managed+Services+Service+Level+Agreement.pdf",
+    "question": "By when must a credit request be received to be eligible for a Service Credit?",
+    "expected_answer": "By the end of the second billing cycle after which the missed Service Commitment occurred.",
+    "expected_pages": [
+      6
+    ],
+    "evidence_quote": "end of the second billing cycle after which the missed"
+  }
+]

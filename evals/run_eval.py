@@ -1,46 +1,78 @@
-"""Compare retrievers on labeled source pages without inventing benchmark scores."""
+"""Measure Recall@5, optional source support, and latency on labeled questions."""
 import argparse
+import asyncio
 import json
-import os
-import statistics
+import math
+import sys
 import time
-import urllib.error
-import urllib.request
+from pathlib import Path
+
+import httpx
+
+sys.path.insert(0, "/app")
+from app.main import API_KEY, MODEL, db, embed, generate, retrieve
 
 
-def query(url, item, mode):
-    payload = json.dumps({"document_id": item["document_id"], "question": item["question"], "mode": mode}).encode()
-    request = urllib.request.Request(url + "/api/query", data=payload, headers={"Content-Type": "application/json"})
-    started = time.perf_counter()
-    with urllib.request.urlopen(request, timeout=120) as response:
-        result = json.load(response)
-    return result, (time.perf_counter() - started) * 1000
+async def judge(client, answer, chunks):
+    if not chunks:
+        return False
+    context = "\n\n".join(chunk["content"] for chunk in chunks)
+    prompt = "Decide if EVERY factual claim in ANSWER is directly supported by SOURCE. Return only JSON with a boolean field faithful. An abstention is faithful. Do not use outside knowledge.\nSOURCE:\n" + context[:18000] + "\nANSWER:\n" + answer
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{MODEL}:generateContent"
+    response = await client.post(url, params={"key": API_KEY}, json={"contents": [{"parts": [{"text": prompt}]}], "generationConfig": {"temperature": 0, "responseMimeType": "application/json"}})
+    response.raise_for_status()
+    raw = response.json()["candidates"][0]["content"]["parts"][0]["text"]
+    return bool(json.loads(raw)["faithful"])
 
 
-def main():
+def percentile(values, fraction):
+    ordered = sorted(values)
+    return ordered[min(len(ordered) - 1, math.ceil(fraction * len(ordered)) - 1)]
+
+
+async def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("dataset", help="JSON array of questions with document_id and expected_pages")
-    parser.add_argument("--url", default=os.getenv("EVAL_API_URL", "http://localhost:8000"))
+    parser.add_argument("dataset", type=Path)
+    parser.add_argument("--limit", type=int, help="Run a smaller pilot")
+    parser.add_argument("--judge", action="store_true", help="Generate answers and have Gemini judge source support")
     args = parser.parse_args()
-    with open(args.dataset, encoding="utf-8") as file:
-        items = json.load(file)
+    items = json.loads(args.dataset.read_text(encoding="utf-8"))
+    if args.limit:
+        items = items[:args.limit]
     if not items or any(not item.get("expected_pages") or not item.get("document_id") for item in items):
-        parser.error("Each item needs document_id and at least one expected_pages entry")
-    print("mode\tquestions\tcitation_page_hit\tp95_ms")
-    for mode in ("vector", "hybrid"):
-        hits, latencies = 0, []
-        for item in items:
-            try:
-                result, duration = query(args.url, item, mode)
-            except urllib.error.HTTPError as error:
-                parser.error(f"API returned {error.code}: {error.read().decode()[:200]}")
-            cited = {source["page"] for source in result["citations"]}
-            hits += bool(cited & set(item["expected_pages"]))
-            latencies.append(duration)
-        p95 = sorted(latencies)[max(0, int(0.95 * (len(latencies) - 1)))]
-        print(f"{mode}\t{len(items)}\t{hits / len(items):.1%}\t{p95:.0f}")
-    print("Note: citation page hit is not retrieval Recall@5 or faithfulness. Add direct retrieval and claim labels for those metrics.")
+        parser.error("Every item needs document_id and at least one expected page")
+    with db() as conn:
+        document_ids = {row["name"]: row["id"] for row in conn.execute("SELECT id, name FROM documents").fetchall()}
+    if any(item["document_name"] not in document_ids for item in items):
+        parser.error("Index every labeled document before running the evaluation")
+    results = {mode: {"hits": 0, "latencies": [], "faithful": []} for mode in ("vector", "hybrid")}
+    async with httpx.AsyncClient(timeout=90) as client:
+        for index, item in enumerate(items, 1):
+            for attempt in range(4):
+                try:
+                    vector = await embed(item["question"], "RETRIEVAL_QUERY")
+                    break
+                except Exception as error:
+                    if getattr(error, "status_code", None) != 429 or attempt == 3:
+                        raise
+                    await asyncio.sleep(20 * (attempt + 1))
+            for mode in results:
+                started = time.perf_counter()
+                chunks = retrieve(document_ids[item["document_name"]], vector, mode, item["question"])
+                data = results[mode]
+                data["hits"] += bool({chunk["page"] for chunk in chunks} & set(item["expected_pages"]))
+                data["latencies"].append((time.perf_counter() - started) * 1000)
+                if args.judge:
+                    answer, _ = await generate(item["question"], chunks)
+                    data["faithful"].append(await judge(client, answer, chunks))
+            if index % 10 == 0:
+                print(f"Processed {index}/{len(items)}", file=sys.stderr)
+            await asyncio.sleep(3)
+    report = {"questions": len(items), "judge_method": "Gemini source-support judge" if args.judge else None, "modes": {mode: {"recall_at_5": data["hits"] / len(items), "retrieval_p95_ms": round(percentile(data["latencies"], 0.95), 1), "faithfulness": sum(data["faithful"]) / len(items) if args.judge else None} for mode, data in results.items()}}
+    report_path = args.dataset.parent / "report.json"
+    report_path.write_text(json.dumps(report, indent=2), encoding="utf-8")
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
