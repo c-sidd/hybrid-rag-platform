@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import './style.css';
 
 const API = import.meta.env.VITE_API_URL || '';
+const displayName = name => name?.replaceAll('+', ' ') || '';
 
 function App() {
   const [docs, setDocs] = useState([]);
@@ -55,12 +56,24 @@ function App() {
   }
 
   function answerWithCitations(message) {
+    const inline = text => text.split(/(\*\*[^*]+\*\*|`[^`]+`)/g).map((part, index) => {
+      if (part.startsWith('**') && part.endsWith('**')) return <strong key={index}>{part.slice(2, -2)}</strong>;
+      if (part.startsWith('`') && part.endsWith('`')) return <code key={index}>{part.slice(1, -1)}</code>;
+      return <React.Fragment key={index}>{part}</React.Fragment>;
+    });
     return message.answer.split(/(\[\d+\])/g).map((part, index) => {
       const number = /^\[(\d+)\]$/.exec(part)?.[1];
       const citation = message.citations?.find(c => c.number === Number(number));
-      return citation ? <button className="citation" key={index} onClick={() => setSource(citation)}>p. {citation.page}</button> : <React.Fragment key={index}>{part}</React.Fragment>;
+      return citation ? <button className="citation" key={index} onClick={() => setSource(citation)}>p. {citation.page}</button> : <React.Fragment key={index}>{inline(part)}</React.Fragment>;
     });
   }
+
+  const selectedName = docs.find(d => d.id === selected)?.name || '';
+  const prompts = selectedName.includes('NIST')
+    ? ['What are the six functions of the CSF 2.0 Core?', 'What does the GOVERN function cover?', 'How are Functions, Categories, and Subcategories related?']
+    : selectedName.includes('Service+Level+Agreement')
+      ? ['What is the API and console availability commitment?', 'What are the incident response commitments?', 'How are service credits calculated?']
+      : ['What is the main purpose of this document?', 'Which terms are defined in this document?', 'What does this document say about its scope?'];
 
   return <div className="shell">
     <aside className="sidebar">
@@ -69,13 +82,13 @@ function App() {
       <div className="side-copy">Ask questions. Inspect the evidence.</div>
       <label className="upload">{uploading ? 'Indexing PDF…' : '+ Add a PDF'}<input type="file" accept="application/pdf,.pdf" disabled={uploading} onChange={upload}/></label>
       <div className="side-heading docs-heading">DOCUMENTS <span>{docs.length}</span></div>
-      <div className="docs">{docs.map(doc => <button key={doc.id} className={`doc ${selected === doc.id ? 'active' : ''}`} onClick={() => { setSelected(doc.id); setMessages([]); setSource(null); }}><span>▤</span><span title={doc.name}>{doc.name}</span></button>)}</div>
+      <div className="docs">{docs.map(doc => <button key={doc.id} className={`doc ${selected === doc.id ? 'active' : ''}`} onClick={() => { setSelected(doc.id); setMessages([]); setSource(null); }}><span>▤</span><span title={displayName(doc.name)}>{displayName(doc.name)}</span></button>)}</div>
       <div className="side-footer">HYBRID RETRIEVAL · CITED ANSWERS</div>
     </aside>
     <main className="main">
-      <header><div><span className="eyebrow">DOCUMENT INTELLIGENCE</span><h1>{docs.find(d => d.id === selected)?.name || 'Your research workspace'}</h1></div><span className="status"><i/> System ready</span></header>
+      <header><div><span className="eyebrow">DOCUMENT INTELLIGENCE</span><h1>{displayName(selectedName) || 'Your research workspace'}</h1></div><span className="status"><i/> System ready</span></header>
       <section className="conversation">
-        {!selected ? <div className="empty"><div className="empty-icon">◈</div><h2>Answers with a paper trail.</h2><p>Upload a PDF to explore it with meaning and keyword search. Every cited answer links back to its source passage.</p></div> : messages.length === 0 ? <div className="empty"><div className="empty-icon">⌕</div><h2>Explore this document</h2><p>Ask for a precise figure, a section summary, or an explanation. Open the page badges to inspect the supporting passage.</p><div className="prompts">{['Summarize the main findings', 'What are the key recommendations?', 'Which figures are most important?'].map(p => <button key={p} onClick={() => setQuestion(p)}>{p} ↗</button>)}</div></div> : messages.map((message, i) => <article className="exchange" key={i}><div className="user-question"><span>YOU</span><p>{message.question}</p></div><div className="answer"><span className="answer-label">◈ SOURCEBOUND</span>{message.pending ? <p className="working">Searching document…</p> : <><p>{answerWithCitations(message)}</p><div className="telemetry"><span>{message.latency_ms} ms</span><span>{message.cached ? '⚡ Cached' : 'Fresh answer'}</span><span>{message.sources} sources</span><span>{message.mode === 'hybrid' ? 'Hybrid RRF' : 'Vector'}</span></div></>}</div></article>)}
+        {!selected ? <div className="empty"><div className="empty-icon">◈</div><h2>Answers with a paper trail.</h2><p>Upload a PDF to explore it with meaning and keyword search. Every cited answer links back to its source passage.</p></div> : messages.length === 0 ? <div className="empty"><div className="empty-icon">⌕</div><h2>Explore this document</h2><p>Ask for a precise figure, a section summary, or an explanation. Open the page badges to inspect the supporting passage.</p><div className="prompts">{prompts.map(p => <button key={p} onClick={() => setQuestion(p)}>{p} ↗</button>)}</div></div> : messages.map((message, i) => <article className="exchange" key={i}><div className="user-question"><span>YOU</span><p>{message.question}</p></div><div className="answer"><span className="answer-label">◈ SOURCEBOUND</span>{message.pending ? <p className="working">Searching document…</p> : <><p>{answerWithCitations(message)}</p><div className="telemetry"><span>{message.latency_ms} ms</span><span>{message.cached ? '⚡ Cached' : 'Fresh answer'}</span><span>{message.sources} sources</span><span>{message.mode === 'hybrid' ? 'Hybrid RRF' : 'Vector'}</span></div></>}</div></article>)}
       </section>
       <div className="composer-area">{error && <div className="error">{error}</div>}<form onSubmit={ask}><input aria-label="Ask a question" value={question} onChange={e => setQuestion(e.target.value)} placeholder={selected ? 'Ask a question about this document…' : 'Add a PDF to begin'} disabled={!selected || busy}/><select aria-label="Search mode" value={mode} onChange={e => setMode(e.target.value)}><option value="hybrid">Hybrid</option><option value="vector">Vector only</option></select><button disabled={!selected || !question.trim() || busy}>Ask ↗</button></form><p>Answers are generated from indexed passages. Check citations for important claims.</p></div>
     </main>
