@@ -370,6 +370,8 @@ async def query_stream(body: Query, request: Request):
             try:
                 async with httpx.AsyncClient(timeout=90) as http:
                     async with http.stream("POST", url, params={"alt": "sse"}, headers={"x-goog-api-key": API_KEY}, json=payload) as response:
+                        if response.status_code == 429:
+                            raise ValueError("Answer service quota reached; try again later.")
                         if response.is_error:
                             raise ValueError("Answer service failed: " + (await response.aread()).decode()[:200])
                         async for line in response.aiter_lines():
