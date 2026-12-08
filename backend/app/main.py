@@ -165,7 +165,7 @@ async def embed(text, task_type):
     url = f"https://generativelanguage.googleapis.com/v1beta/models/{EMBED_MODEL}:embedContent"
     payload = {"model": f"models/{EMBED_MODEL}", "content": {"parts": [{"text": text}]}, "taskType": task_type, "outputDimensionality": DIMENSIONS}
     async with httpx.AsyncClient(timeout=40) as client:
-        response = await client.post(url, params={"key": API_KEY}, json=payload)
+        response = await client.post(url, headers={"x-goog-api-key": API_KEY}, json=payload)
     if response.status_code == 429:
         raise HTTPException(429, "Embedding service quota reached; retry later")
     if response.is_error:
@@ -354,7 +354,7 @@ async def query_stream(body: Query, request: Request):
             payload = {"contents": [{"parts": [{"text": answer_prompt(body.question, chunks)}]}], "generationConfig": {"temperature": 0}}
             try:
                 async with httpx.AsyncClient(timeout=90) as http:
-                    async with http.stream("POST", url, params={"key": API_KEY, "alt": "sse"}, json=payload) as response:
+                    async with http.stream("POST", url, params={"alt": "sse"}, headers={"x-goog-api-key": API_KEY}, json=payload) as response:
                         if response.is_error:
                             raise ValueError("Answer service failed: " + (await response.aread()).decode()[:200])
                         async for line in response.aiter_lines():
