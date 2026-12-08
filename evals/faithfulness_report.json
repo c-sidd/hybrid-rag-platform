@@ -1,0 +1,16 @@
+{
+  "questions": 55,
+  "judge_method": "Gemini source-support judge",
+  "modes": {
+    "vector": {
+      "recall_at_5": 0.9636363636363636,
+      "retrieval_p95_ms": 47.9,
+      "faithfulness": 0.9818181818181818
+    },
+    "hybrid": {
+      "recall_at_5": 0.9818181818181818,
+      "retrieval_p95_ms": 60.3,
+      "faithfulness": 1.0
+    }
+  }
+}

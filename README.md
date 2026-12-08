@@ -30,12 +30,12 @@ Redis handles local sessions, limits, and caching. When `REDIS_URL` is empty, th
 
 The dataset contains **55 unique, synthetic questions** generated from two public PDFs. Every question has an expected page and an exact source quote that was checked against that page. These labels still need human review before using the numbers as a production claim.
 
-| Mode | Recall@5 | Retrieval p95 |
-| --- | ---: | ---: |
-| Vector only | 96.4% | 50.4 ms |
-| Hybrid RRF | 98.2% | 55.8 ms |
+| Mode | Recall@5 | Retrieval p95 | Gemini judged source support |
+| --- | ---: | ---: | ---: |
+| Vector only | 96.4% | 50.4 ms | 98.2% (54/55) |
+| Hybrid RRF | 98.2% | 55.8 ms | 100% (55/55) |
 
-These measurements come from `evals/retrieval_report.json` on the local PostgreSQL instance. They exclude embedding, generation, network, and cache time. A separate five-question pilot of the Gemini source-support judge scored both modes 100%; five answers are too few for a reliable faithfulness result. The runner supports `--judge` for a larger labeled run.
+Recall and latency come from `evals/retrieval_report.json` on the local PostgreSQL instance. They exclude embedding, generation, network, and cache time. Source support comes from a separate full run in `evals/faithfulness_report.json`: Gemini generated an answer for each question in each mode, then judged whether every factual claim was supported by retrieved passages. The judge is automated and can make mistakes; the 55 synthetic labels and answers have not been independently reviewed by humans. The two runs' retrieval p95 values differ slightly because they were measured at different times.
 
 ## Run locally
 
