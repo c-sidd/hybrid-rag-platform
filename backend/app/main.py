@@ -126,8 +126,9 @@ async def generate(question, chunks):
     except (KeyError, IndexError):
         raise HTTPException(502, "Answer service returned no text")
     # Only references to supplied sources are displayed as citations.
-    valid = {int(n) for n in re.findall(r"\[(\d+)\]", answer) if 1 <= int(n) <= len(chunks)}
-    answer = re.sub(r"\[(\d+)\]", lambda m: m.group(0) if int(m.group(1)) in valid else "", answer)
+    groups = re.findall(r"\[(\d+(?:\s*,\s*\d+)*)\]", answer)
+    valid = {int(n) for group in groups for n in group.split(",") if 1 <= int(n) <= len(chunks)}
+    answer = re.sub(r"\[(\d+(?:\s*,\s*\d+)*)\]", lambda m: " ".join(f"[{int(n)}]" for n in m.group(1).split(",") if int(n) in valid), answer)
     return answer, [dict(number=i, page=chunks[i - 1]["page"], chunk_id=str(chunks[i - 1]["id"]), excerpt=chunks[i - 1]["content"]) for i in sorted(valid)]
 
 
@@ -184,9 +185,9 @@ async def upload(file: UploadFile = File(...)):
 def retrieve(document_id, vector, mode, question):
     with db() as conn:
         if mode == "vector":
-            rows = conn.execute("SELECT id, page, content FROM chunks WHERE document_id = %s ORDER BY embedding <=> %s LIMIT 5", (document_id, vector)).fetchall()
+            rows = conn.execute("SELECT id, page, content FROM chunks WHERE document_id = %s ORDER BY embedding <=> %s::vector LIMIT 5", (document_id, vector)).fetchall()
         else:
-            rows = conn.execute("""WITH v AS (SELECT id, row_number() OVER (ORDER BY embedding <=> %(vector)s) AS rank FROM chunks WHERE document_id = %(doc)s ORDER BY embedding <=> %(vector)s LIMIT 20),
+            rows = conn.execute("""WITH v AS (SELECT id, row_number() OVER (ORDER BY embedding <=> %(vector)s::vector) AS rank FROM chunks WHERE document_id = %(doc)s ORDER BY embedding <=> %(vector)s::vector LIMIT 20),
             t AS (SELECT id, row_number() OVER (ORDER BY ts_rank_cd(search, websearch_to_tsquery('english', %(question)s)) DESC) AS rank FROM chunks WHERE document_id = %(doc)s AND search @@ websearch_to_tsquery('english', %(question)s) ORDER BY ts_rank_cd(search, websearch_to_tsquery('english', %(question)s)) DESC LIMIT 20)
             SELECT c.id, c.page, c.content FROM v FULL JOIN t ON v.id = t.id JOIN chunks c ON c.id = COALESCE(v.id, t.id)
             ORDER BY COALESCE(1.0 / (60 + v.rank), 0) + COALESCE(1.0 / (60 + t.rank), 0) DESC LIMIT 5""", {"doc": document_id, "vector": vector, "question": question}).fetchall()
